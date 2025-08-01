@@ -1,0 +1,35 @@
+flowchart LR
+    %% Basic Door - Reader and lock only with trigger
+    %% Using GitHub raw image URLs for embedded images
+    
+    Door[<img src='https://raw.githubusercontent.com/bneidlinger/mermaidchart/main/assets/door.png' width='60'/><br>Door]
+    Reader[<img src='https://raw.githubusercontent.com/bneidlinger/mermaidchart/main/assets/hidnormalreader.png' width='60'/><br>Card Reader<br>HID Reader]
+    iSTAR[<img src='https://raw.githubusercontent.com/bneidlinger/mermaidchart/main/assets/istarg2.png' width='80'/><br>iSTAR Edge<br>Controller]
+    Strike[<img src='https://raw.githubusercontent.com/bneidlinger/mermaidchart/main/assets/strike%27.png' width='60'/><br>Electric Strike<br>24VDC]
+    Power[Power Supply<br>24VDC<br>+&nbsp;&nbsp;&nbsp;&nbsp;-]
+    
+    %% Wiegand data connections from Reader to iSTAR
+    Reader -->|D0 (Green)<br>D1 (White)| iSTAR
+    
+    %% Power connections
+    Power -->|+24V (Red)| Strike
+    Power -->|-24V (Black)| Strike
+    Power -->|+24V| iSTAR
+    Power -->|-24V| iSTAR
+    
+    %% Strike control from iSTAR
+    iSTAR -->|NO<br>COM| Strike
+    
+    %% Reader power from iSTAR
+    iSTAR -->|+12V (Red)<br>GND (Black)| Reader
+    
+    %% Styling
+    classDef controller fill:#87CEEB,stroke:#4682B4,stroke-width:3px
+    classDef hardware fill:#98FB98,stroke:#228B22,stroke-width:2px
+    classDef power fill:#FFE4B5,stroke:#FF8C00,stroke-width:2px
+    classDef door fill:#E6E6FA,stroke:#9370DB,stroke-width:2px
+    
+    class iSTAR controller
+    class Reader,Strike hardware
+    class Power power
+    class Door door

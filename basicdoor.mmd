@@ -1,0 +1,33 @@
+flowchart LR
+    %% Basic Door - Reader and lock only with trigger
+    
+    Door[Door<br>&nbsp;]
+    Reader[Card Reader<br>&nbsp;]
+    iSTAR[iSTAR Controller<br>&nbsp;]
+    Strike[Electric Strike<br>NO COM]
+    Power[Power Supply<br>+&nbsp;&nbsp;-]
+    
+    %% Wiegand data connections from Reader to iSTAR
+    Reader -->|D0 D1<br>Wiegand Data| iSTAR
+    
+    %% Power connections
+    Power -->|+ (Red)| Strike
+    Power -->|- (Black)| iSTAR
+    
+    %% Strike control from iSTAR
+    iSTAR -->|Strike Output<br>NO COM| Strike
+    
+    %% Physical mounting
+    Reader -.->|Mounted on| Door
+    Strike -.->|Installed in| Door
+    
+    %% Styling
+    classDef controller fill:#87CEEB,stroke:#4682B4,stroke-width:2px
+    classDef hardware fill:#98FB98,stroke:#228B22,stroke-width:2px
+    classDef power fill:#FFE4B5,stroke:#FF8C00,stroke-width:2px
+    classDef door fill:#E6E6FA,stroke:#9370DB,stroke-width:2px
+    
+    class iSTAR controller
+    class Reader,Strike hardware
+    class Power power
+    class Door door

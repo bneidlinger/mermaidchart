@@ -1,0 +1,17 @@
+flowchart LR
+ subgraph subGraph0["Door Hardware"]
+        Reader["Card Reader<br>(22/6&nbsp;- Wiegand)"]
+        Strike["Electric Strike"]
+        Paddle["Push Paddle<br>(NO Dry)"]
+        Operator["Auto Door Operator<br>(Dry Trigger)"]
+  end
+    Reader -- D0/D1&nbsp;+ PWR --> Controller["iSTAR Edge<br>(SWH • 1-door)"]
+    DPS["Door Position<br>Switch"] -. monitor .-> Controller
+    REX["REX Motion<br>(NO Dry)"] -- NO/C --> Controller
+    Controller -- Strike Relay<br>(NO/COM) --> PWR["24 VDC / 12 VDC<br>Power Supply"]
+    PWR -- 24 VDC ± --> Strike
+    Controller -- Aux Relay<br>(NO/COM) --> Operator
+    Paddle -- NO Dry --> Operator
+    PWR -- Common – --> Controller
+    PWR -- Battery&nbsp;Backup --> Strike
+    n1["This is sample label"]
