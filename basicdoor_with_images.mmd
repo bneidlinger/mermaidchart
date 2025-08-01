@@ -9,11 +9,11 @@ flowchart LR
     Power[Power Supply<br>24VDC<br>+&nbsp;&nbsp;&nbsp;&nbsp;-]
     
     %% Wiegand data connections from Reader to iSTAR
-    Reader -->|D0 (Green)<br>D1 (White)| iSTAR
+    Reader -->|D0 Green<br>D1 White| iSTAR
     
     %% Power connections
-    Power -->|+24V (Red)| Strike
-    Power -->|-24V (Black)| Strike
+    Power -->|+24V Red| Strike
+    Power -->|-24V Black| Strike
     Power -->|+24V| iSTAR
     Power -->|-24V| iSTAR
     
@@ -21,7 +21,7 @@ flowchart LR
     iSTAR -->|NO<br>COM| Strike
     
     %% Reader power from iSTAR
-    iSTAR -->|+12V (Red)<br>GND (Black)| Reader
+    iSTAR -->|+12V Red<br>GND Black| Reader
     
     %% Styling
     classDef controller fill:#87CEEB,stroke:#4682B4,stroke-width:3px
